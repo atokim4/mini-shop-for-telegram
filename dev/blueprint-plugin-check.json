@@ -34,7 +34,7 @@
 		},
 		{
 			"step": "activatePlugin",
-			"pluginPath": "mini-shop-for-telegram/mini-shop-for-telegram.php"
+			"pluginPath": "vitrolet-mini-shop-for-telegram/vitrolet-mini-shop-for-telegram.php"
 		},
 		{
 			"step": "setSiteOptions",

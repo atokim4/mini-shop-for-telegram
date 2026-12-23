@@ -1,6 +1,6 @@
 <?php
 /**
- * WooCommerce → Telegram Mini Shop settings screen.
+ * WooCommerce → Vitrolet Mini Shop settings screen.
  *
  * @package MiniShopTelegram
  */
@@ -15,7 +15,7 @@ defined( 'ABSPATH' ) || exit;
  */
 final class Settings_Page {
 
-	public const SLUG       = 'mini-shop-for-telegram';
+	public const SLUG       = 'vitrolet-mini-shop-for-telegram';
 	private const CAP       = 'manage_woocommerce';
 	private const NOTICE    = 'mstg_notice_';
 
@@ -43,8 +43,8 @@ final class Settings_Page {
 	public static function menu(): void {
 		add_submenu_page(
 			'woocommerce',
-			__( 'Mini Shop for Telegram', 'mini-shop-for-telegram' ),
-			__( 'Telegram Mini Shop', 'mini-shop-for-telegram' ),
+			__( 'Vitrolet Mini Shop for Telegram', 'vitrolet-mini-shop-for-telegram' ),
+			__( 'Vitrolet Mini Shop', 'vitrolet-mini-shop-for-telegram' ),
 			self::CAP,
 			self::SLUG,
 			array( self::class, 'render' )
@@ -58,7 +58,7 @@ final class Settings_Page {
 	 * @return string[]
 	 */
 	public static function action_links( array $links ): array {
-		array_unshift( $links, '<a href="' . esc_url( self::url() ) . '">' . esc_html__( 'Settings', 'mini-shop-for-telegram' ) . '</a>' );
+		array_unshift( $links, '<a href="' . esc_url( self::url() ) . '">' . esc_html__( 'Settings', 'vitrolet-mini-shop-for-telegram' ) . '</a>' );
 		return $links;
 	}
 
@@ -89,18 +89,18 @@ final class Settings_Page {
 		if ( $remove ) {
 			Bot_Setup::disconnect();
 			Options::set_token( '' );
-			self::redirect( 'success', __( 'Settings saved. The bot token was removed.', 'mini-shop-for-telegram' ) );
+			self::redirect( 'success', __( 'Settings saved. The bot token was removed.', 'vitrolet-mini-shop-for-telegram' ) );
 		}
 		if ( '' !== $token ) {
 			if ( ! preg_match( '/^\d{3,}:[A-Za-z0-9_-]{20,}$/', $token ) ) {
-				self::redirect( 'error', __( 'Settings saved, but that does not look like a bot token. Copy it from @BotFather again.', 'mini-shop-for-telegram' ) );
+				self::redirect( 'error', __( 'Settings saved, but that does not look like a bot token. Copy it from @BotFather again.', 'vitrolet-mini-shop-for-telegram' ) );
 			}
 			if ( Options::token() !== $token ) {
 				Options::set_token( $token );
 				self::connect_and_redirect();
 			}
 		}
-		self::redirect( 'success', __( 'Settings saved.', 'mini-shop-for-telegram' ) );
+		self::redirect( 'success', __( 'Settings saved.', 'vitrolet-mini-shop-for-telegram' ) );
 	}
 
 	/**
@@ -117,7 +117,7 @@ final class Settings_Page {
 	public static function disconnect(): void {
 		self::guard( 'mstg_disconnect' );
 		Bot_Setup::disconnect();
-		self::redirect( 'success', __( 'Bot disconnected. The token is still saved.', 'mini-shop-for-telegram' ) );
+		self::redirect( 'success', __( 'Bot disconnected. The token is still saved.', 'vitrolet-mini-shop-for-telegram' ) );
 	}
 
 	/**
@@ -129,11 +129,11 @@ final class Settings_Page {
 		try {
 			$username = Bot_Setup::connect();
 			/* translators: %s: bot username. */
-			self::redirect( 'success', sprintf( __( 'Connected to @%s. Open the bot in Telegram and send /start.', 'mini-shop-for-telegram' ), $username ) );
+			self::redirect( 'success', sprintf( __( 'Connected to @%s. Open the bot in Telegram and send /start.', 'vitrolet-mini-shop-for-telegram' ), $username ) );
 		} catch ( Bot_Api_Exception $e ) {
 			Options::update( array( 'webhook_error' => sanitize_text_field( $e->text() ) ) );
 			/* translators: %s: error from Telegram. */
-			self::redirect( 'error', sprintf( __( 'Telegram said: %s', 'mini-shop-for-telegram' ), $e->text() ) );
+			self::redirect( 'error', sprintf( __( 'Telegram said: %s', 'vitrolet-mini-shop-for-telegram' ), $e->text() ) );
 		}
 	}
 
@@ -144,7 +144,7 @@ final class Settings_Page {
 	 */
 	private static function guard( string $action ): void {
 		if ( ! current_user_can( self::CAP ) ) {
-			wp_die( esc_html__( 'You are not allowed to change these settings.', 'mini-shop-for-telegram' ), 403 );
+			wp_die( esc_html__( 'You are not allowed to change these settings.', 'vitrolet-mini-shop-for-telegram' ), 403 );
 		}
 		check_admin_referer( $action );
 	}

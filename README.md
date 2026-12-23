@@ -1,4 +1,4 @@
-# Mini Shop for Telegram
+# Vitrolet Mini Shop for Telegram
 
 A free, self-hosted WordPress plugin for WooCommerce stores. It turns the store into a Telegram Mini App on the
 merchant's own bot: buyers browse the catalog, pick variations and fill a cart inside Telegram, pay on the
@@ -30,7 +30,8 @@ This is a personal project by Sunnatulla E. The products in the screenshots are 
   `setChatMenuButton` (web_app). The webhook answers `/start` with a button that opens the shop.
 - **Token handling:** stored in a non-autoloaded option and never printed back. Errors returned by the
   transport are scrubbed of it.
-- Translation ready (`.pot`), with Russian and Uzbek translations. `uninstall.php` removes the options and the webhook.
+- Translation ready (`.pot`). Russian and Uzbek `.po` files are in `languages/`; the release zip leaves them out, because
+  WordPress.org plugins get translations from translate.wordpress.org. `uninstall.php` removes the options and the webhook.
 
 ## Stack
 
@@ -42,7 +43,7 @@ run with Playwright against WordPress Playground.
 ## Layout
 
 ```
-mini-shop-for-telegram.php   plugin header, constants, compat declarations
+vitrolet-mini-shop-for-telegram.php   plugin header, constants, compat declarations
 includes/                    one class per concern: Init_Data, Bot_Api, Bot_Setup, Webhook, Catalog,
                              Checkout, Handoff, Orders, Notifications, Settings_Page, Storefront, I18n
 templates/                   settings screen and the Mini App shell
@@ -64,7 +65,7 @@ npm run build        # bundles src/ into assets/app.js
 npm start            # WordPress + WooCommerce on http://127.0.0.1:9400, 6 sample products, fake Bot API on :8081
 ```
 
-Open `http://127.0.0.1:9400/wp-admin/admin.php?page=mini-shop-for-telegram`, paste any token-shaped string
+Open `http://127.0.0.1:9400/wp-admin/admin.php?page=vitrolet-mini-shop-for-telegram`, paste any token-shaped string
 (for example `4242:local-test`) and save. In development, `dev/mu-plugins/mstg-dev.php` points Bot API calls at
 the fake server through the `mstg_bot_api_base` filter, so nothing reaches Telegram. The Mini App is at
 `http://127.0.0.1:9400/?mstg_app=1`.

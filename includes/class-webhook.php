@@ -73,6 +73,6 @@ final class Webhook {
 			return $text;
 		}
 		/* translators: %s: shop name. */
-		return sprintf( __( 'Welcome to %s! Tap the button below to browse the catalog and order right here in Telegram.', 'mini-shop-for-telegram' ), Options::shop_title() );
+		return sprintf( __( 'Welcome to %s! Tap the button below to browse the catalog and order right here in Telegram.', 'vitrolet-mini-shop-for-telegram' ), Options::shop_title() );
 	}
 }

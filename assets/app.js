@@ -1,4 +1,4 @@
-/* Mini Shop for Telegram. Built from src/ with esbuild (npm run build). GPL-2.0-or-later. */
+/* Vitrolet Mini Shop for Telegram. Built from src/ with esbuild (npm run build). GPL-2.0-or-later. */
 (() => {
   var __typeError = (msg) => {
     throw TypeError(msg);

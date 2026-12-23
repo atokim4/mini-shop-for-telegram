@@ -19,7 +19,7 @@ defined( 'ABSPATH' ) || exit;
 </head>
 <body>
 	<div id="mstg-app" class="mstg" aria-live="polite"></div>
-	<noscript><?php esc_html_e( 'This shop needs JavaScript. Open it from the Telegram bot.', 'mini-shop-for-telegram' ); ?></noscript>
+	<noscript><?php esc_html_e( 'This shop needs JavaScript. Open it from the Telegram bot.', 'vitrolet-mini-shop-for-telegram' ); ?></noscript>
 	<?php wp_print_scripts( array( 'mstg-app' ) ); ?>
 </body>
 </html>

@@ -60,7 +60,7 @@ final class Storefront {
 		nocache_headers();
 		$payload = Handoff::consume( $token );
 		if ( null === $payload || ! WC()->session || ! WC()->cart ) {
-			wc_add_notice( __( 'This checkout link has expired. Open the shop in Telegram and tap Checkout again.', 'mini-shop-for-telegram' ), 'error' );
+			wc_add_notice( __( 'This checkout link has expired. Open the shop in Telegram and tap Checkout again.', 'vitrolet-mini-shop-for-telegram' ), 'error' );
 			wp_safe_redirect( wc_get_cart_url() );
 			exit;
 		}

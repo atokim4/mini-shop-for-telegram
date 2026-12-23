@@ -1,17 +1,17 @@
 msgid ""
 msgstr ""
-"Project-Id-Version: Mini Shop for Telegram\n"
+"Project-Id-Version: Vitrolet Mini Shop for Telegram\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Language: uz\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
-"X-Domain: mini-shop-for-telegram\n"
+"X-Domain: vitrolet-mini-shop-for-telegram\n"
 
-msgid "Mini Shop for Telegram"
+msgid "Vitrolet Mini Shop for Telegram"
 msgstr "Telegram uchun mini do‘kon"
 
-msgid "Turns your WooCommerce store into a Telegram Mini App shop run by your own bot: catalog, cart, checkout handoff and order status messages. Self-hosted, no third-party service."
+msgid "Turns your WooCommerce store into a Telegram Mini App shop run by your own bot: catalog, cart, checkout handoff and order status messages. Self-hosted: it talks only to Telegram."
 msgstr "WooCommerce do‘koningizni o‘z botingizdagi Telegram Mini App do‘koniga aylantiradi: katalog, savat, buyurtmani rasmiylashtirishga o‘tish va buyurtma holati haqida xabarlar. O‘z saytingizda ishlaydi, uchinchi tomon xizmatlarisiz."
 
 msgid "Unexpected answer from Telegram (HTTP %d)."
@@ -161,10 +161,10 @@ msgstr "Telegramdagi xaridor:"
 msgid "(id %d)"
 msgstr "(id %d)"
 
-msgid "Mini Shop for Telegram needs WooCommerce to be installed and active."
-msgstr "Mini Shop for Telegram ishlashi uchun WooCommerce o‘rnatilgan va faol bo‘lishi kerak."
+msgid "Vitrolet Mini Shop for Telegram needs WooCommerce to be installed and active."
+msgstr "Vitrolet Mini Shop for Telegram ishlashi uchun WooCommerce o‘rnatilgan va faol bo‘lishi kerak."
 
-msgid "Telegram Mini Shop"
+msgid "Vitrolet Mini Shop"
 msgstr "Telegram do‘koni"
 
 msgid "Settings"

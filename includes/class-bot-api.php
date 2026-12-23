@@ -65,10 +65,10 @@ final class Bot_Api {
 		$body = json_decode( (string) wp_remote_retrieve_body( $response ), true );
 		if ( ! is_array( $body ) ) {
 			/* translators: %d: HTTP status code. */
-			throw new Bot_Api_Exception( esc_html( sprintf( __( 'Unexpected answer from Telegram (HTTP %d).', 'mini-shop-for-telegram' ), (int) wp_remote_retrieve_response_code( $response ) ) ) );
+			throw new Bot_Api_Exception( esc_html( sprintf( __( 'Unexpected answer from Telegram (HTTP %d).', 'vitrolet-mini-shop-for-telegram' ), (int) wp_remote_retrieve_response_code( $response ) ) ) );
 		}
 		if ( empty( $body['ok'] ) ) {
-			throw new Bot_Api_Exception( esc_html( (string) ( $body['description'] ?? __( 'Telegram rejected the request.', 'mini-shop-for-telegram' ) ) ) );
+			throw new Bot_Api_Exception( esc_html( (string) ( $body['description'] ?? __( 'Telegram rejected the request.', 'vitrolet-mini-shop-for-telegram' ) ) ) );
 		}
 		return $body['result'] ?? null;
 	}

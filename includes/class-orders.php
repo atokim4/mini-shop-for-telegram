@@ -63,11 +63,11 @@ final class Orders {
 			return;
 		}
 		$username = (string) $order->get_meta( self::META_USERNAME );
-		echo '<p><strong>' . esc_html__( 'Telegram buyer:', 'mini-shop-for-telegram' ) . '</strong> ';
+		echo '<p><strong>' . esc_html__( 'Telegram buyer:', 'vitrolet-mini-shop-for-telegram' ) . '</strong> ';
 		if ( '' !== $username ) {
 			echo '<a href="' . esc_url( 'https://t.me/' . rawurlencode( $username ) ) . '" target="_blank" rel="noopener noreferrer">@' . esc_html( $username ) . '</a> ';
 		}
 		/* translators: %d: Telegram user id. */
-		echo esc_html( sprintf( __( '(id %d)', 'mini-shop-for-telegram' ), self::telegram_user_id( $order ) ) ) . '</p>';
+		echo esc_html( sprintf( __( '(id %d)', 'vitrolet-mini-shop-for-telegram' ), self::telegram_user_id( $order ) ) ) . '</p>';
 	}
 }

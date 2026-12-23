@@ -1,5 +1,5 @@
 /*
- * Mini Shop for Telegram: storefront styles.
+ * Vitrolet Mini Shop for Telegram: storefront styles.
  * Colours come from the buyer's Telegram theme (--tg-theme-* variables set by telegram-web-app.js);
  * the fallbacks below are used when the page is opened outside Telegram.
  * Logical properties only (inline-start/end), so RTL works without a separate sheet.

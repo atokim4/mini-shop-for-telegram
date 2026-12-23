@@ -70,10 +70,10 @@ let orderId = 0;
 
 await step('settings page saves the token, connects the bot and never prints the token', async () => {
   await fakeReset();
-  const settingsUrl = `${SITE}/wp-admin/admin.php?page=mini-shop-for-telegram`;
+  const settingsUrl = `${SITE}/wp-admin/admin.php?page=vitrolet-mini-shop-for-telegram`;
   await adminPage.goto(settingsUrl);
   // On a fresh Playground, WooCommerce may bounce the first admin visit to its setup wizard: ask again once.
-  if (!adminPage.url().includes('page=mini-shop-for-telegram')) await adminPage.goto(settingsUrl);
+  if (!adminPage.url().includes('page=vitrolet-mini-shop-for-telegram')) await adminPage.goto(settingsUrl);
   await adminPage.fill('#mstg-token', TOKEN);
   await adminPage.fill('#mstg-title', 'Demo Coffee Shop');
   await adminPage.fill('#mstg-accent', '#c2410c');

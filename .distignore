@@ -21,6 +21,7 @@ playwright.config.mjs
 eslint.config.mjs
 .env.example
 README.md
-SHOWCASE.md
 .phpunit.cache
 .phpunit.result.cache
+languages/*.po
+languages/*.mo

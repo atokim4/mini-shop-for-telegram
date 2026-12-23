@@ -1,5 +1,5 @@
 <?xml version="1.0"?>
-<ruleset name="Mini Shop for Telegram">
+<ruleset name="Vitrolet Mini Shop for Telegram">
 	<file>.</file>
 	<exclude-pattern>/vendor/*</exclude-pattern>
 	<exclude-pattern>/node_modules/*</exclude-pattern>
@@ -13,7 +13,7 @@
 	<rule ref="PHPCompatibilityWP"/>
 	<rule ref="WordPress.WP.I18n">
 		<properties>
-			<property name="text_domain" type="array"><element value="mini-shop-for-telegram"/></property>
+			<property name="text_domain" type="array"><element value="vitrolet-mini-shop-for-telegram"/></property>
 		</properties>
 	</rule>
 	<rule ref="WordPress.NamingConventions.PrefixAllGlobals">

@@ -1,7 +1,7 @@
 {
-  "name": "mini-shop-for-telegram",
+  "name": "vitrolet-mini-shop-for-telegram",
   "private": true,
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Telegram Mini App storefront for WooCommerce (WordPress plugin). Front-end build and tests.",
   "license": "GPL-2.0-or-later",
   "type": "module",

@@ -25,7 +25,7 @@ final class Bot_Setup {
 		$api = Bot_Api::from_options();
 		$me  = $api->call( 'getMe' );
 		if ( ! is_array( $me ) || empty( $me['username'] ) ) {
-			throw new Bot_Api_Exception( esc_html__( 'Telegram did not return the bot profile.', 'mini-shop-for-telegram' ) );
+			throw new Bot_Api_Exception( esc_html__( 'Telegram did not return the bot profile.', 'vitrolet-mini-shop-for-telegram' ) );
 		}
 
 		$api->call(
@@ -83,6 +83,6 @@ final class Bot_Setup {
 	 */
 	public static function button_text(): string {
 		$text = trim( (string) Options::get( 'button_text' ) );
-		return '' !== $text ? $text : __( 'Shop', 'mini-shop-for-telegram' );
+		return '' !== $text ? $text : __( 'Shop', 'vitrolet-mini-shop-for-telegram' );
 	}
 }

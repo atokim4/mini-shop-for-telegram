@@ -16,7 +16,7 @@ defined( 'ABSPATH' ) || exit;
 final class Notifications {
 
 	public const ACTION = 'mstg_send_status_message';
-	public const GROUP  = 'mini-shop-for-telegram';
+	public const GROUP  = 'vitrolet-mini-shop-for-telegram';
 
 	/**
 	 * Hooks.
@@ -69,10 +69,10 @@ final class Notifications {
 		try {
 			$api->send_message( $chat_id, self::text( $order ) );
 			/* translators: %s: order status label. */
-			$order->add_order_note( sprintf( __( 'Telegram: buyer was told the order is “%s”.', 'mini-shop-for-telegram' ), wc_get_order_status_name( $status ) ) );
+			$order->add_order_note( sprintf( __( 'Telegram: buyer was told the order is “%s”.', 'vitrolet-mini-shop-for-telegram' ), wc_get_order_status_name( $status ) ) );
 		} catch ( Bot_Api_Exception $e ) {
 			/* translators: %s: error from Telegram. */
-			$order->add_order_note( sprintf( __( 'Telegram message failed: %s', 'mini-shop-for-telegram' ), $e->text() ) );
+			$order->add_order_note( sprintf( __( 'Telegram message failed: %s', 'vitrolet-mini-shop-for-telegram' ), $e->text() ) );
 		}
 	}
 
@@ -86,7 +86,7 @@ final class Notifications {
 		$lines  = array(
 			sprintf(
 				/* translators: 1: order number, 2: status label. */
-				__( 'Order %1$s: %2$s', 'mini-shop-for-telegram' ),
+				__( 'Order %1$s: %2$s', 'vitrolet-mini-shop-for-telegram' ),
 				'<b>#' . esc_html( $order->get_order_number() ) . '</b>',
 				'<b>' . esc_html( wc_get_order_status_name( $status ) ) . '</b>'
 			),
@@ -100,7 +100,7 @@ final class Notifications {
 			$lines[] = esc_html( sprintf( '%d × %s', $item->get_quantity(), wp_strip_all_tags( $item->get_name() ) ) );
 		}
 		/* translators: %s: order total. */
-		$lines[] = esc_html( sprintf( __( 'Total: %s', 'mini-shop-for-telegram' ), html_entity_decode( wp_strip_all_tags( wc_price( (float) $order->get_total(), array( 'currency' => $order->get_currency() ) ) ), ENT_QUOTES ) ) );
+		$lines[] = esc_html( sprintf( __( 'Total: %s', 'vitrolet-mini-shop-for-telegram' ), html_entity_decode( wp_strip_all_tags( wc_price( (float) $order->get_total(), array( 'currency' => $order->get_currency() ) ) ), ENT_QUOTES ) ) );
 
 		/**
 		 * Filters the Telegram message sent to the buyer (Telegram HTML; escape what you add).
@@ -119,15 +119,15 @@ final class Notifications {
 	private static function status_hint( string $status ): string {
 		switch ( $status ) {
 			case 'processing':
-				return __( 'Payment received. We are preparing your order.', 'mini-shop-for-telegram' );
+				return __( 'Payment received. We are preparing your order.', 'vitrolet-mini-shop-for-telegram' );
 			case 'on-hold':
-				return __( 'We are waiting for your payment to be confirmed.', 'mini-shop-for-telegram' );
+				return __( 'We are waiting for your payment to be confirmed.', 'vitrolet-mini-shop-for-telegram' );
 			case 'completed':
-				return __( 'Your order is complete. Thank you for shopping with us!', 'mini-shop-for-telegram' );
+				return __( 'Your order is complete. Thank you for shopping with us!', 'vitrolet-mini-shop-for-telegram' );
 			case 'cancelled':
-				return __( 'Your order was cancelled. Contact the shop if you have questions.', 'mini-shop-for-telegram' );
+				return __( 'Your order was cancelled. Contact the shop if you have questions.', 'vitrolet-mini-shop-for-telegram' );
 			case 'refunded':
-				return __( 'Your order was refunded.', 'mini-shop-for-telegram' );
+				return __( 'Your order was refunded.', 'vitrolet-mini-shop-for-telegram' );
 			default:
 				return '';
 		}

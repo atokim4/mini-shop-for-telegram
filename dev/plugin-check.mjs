@@ -4,13 +4,13 @@
 import { spawn } from 'node:child_process';
 import { chromium } from 'playwright-core';
 
-const PORT = 9401;
+const PORT = Number(process.env.PORT || 9401);
 const SITE = `http://127.0.0.1:${PORT}`;
 const cwd = new URL('..', import.meta.url).pathname;
 const server = spawn(
   'npx',
   ['-y', '@wp-playground/cli@3.1.62', 'server', `--port=${PORT}`, '--php=8.3', '--workers=1',
-    `--mount=${cwd}dist/mini-shop-for-telegram:/wordpress/wp-content/plugins/mini-shop-for-telegram`, '--blueprint=dev/blueprint-plugin-check.json'],
+    `--mount=${cwd}dist/vitrolet-mini-shop-for-telegram:/wordpress/wp-content/plugins/vitrolet-mini-shop-for-telegram`, '--blueprint=dev/blueprint-plugin-check.json'],
   { cwd, stdio: ['ignore', 'pipe', 'inherit'], detached: true },
 );
 await new Promise((resolve, reject) => {
@@ -29,10 +29,15 @@ try {
   if (!(await page.$('#plugin-check__plugins-dropdown'))) {
     throw new Error(`Plugin Check page did not load:\n${(await page.innerText('body')).slice(0, 1500)}`);
   }
-  await page.selectOption('#plugin-check__plugins-dropdown', 'mini-shop-for-telegram/mini-shop-for-telegram.php');
+  await page.selectOption('#plugin-check__plugins-dropdown', 'vitrolet-mini-shop-for-telegram/vitrolet-mini-shop-for-telegram.php');
+  // Tick every check category, not only the default ones.
+  for (const box of await page.$$('input[name="categories"]')) await box.check();
   await page.click('#plugin-check__submit');
-  await page.waitForFunction(() => /No errors found|Checks complete|errors|warnings/i.test(document.querySelector('#plugin-check__results')?.innerText || ''), null, { timeout: 300000 });
-  await page.waitForTimeout(3000);
+  // The button is disabled while the checks run; the summary line appears when all of them are done.
+  await page.waitForFunction(() => {
+    const done = /\bfound\./i.test(document.querySelector('#plugin-check__results')?.innerText || '');
+    return done && !document.querySelector('#plugin-check__submit').disabled;
+  }, null, { timeout: 300000 });
   const rows = await page.$$eval('#plugin-check__results table tbody tr', (trs) => trs.map((tr) => [...tr.querySelectorAll('td')].map((td) => td.innerText.trim())));
   const files = await page.$$eval('#plugin-check__results h4', (hs) => hs.map((h) => h.innerText));
   console.log('files:', files.join(', '));
@@ -40,7 +45,7 @@ try {
     if (r.some((c) => c === 'ERROR')) errors++;
     console.log(r.join(' | '));
   }
-  if (!rows.length) console.log((await page.textContent('#plugin-check__results')).trim().slice(0, 500));
+  console.log((await page.textContent('#plugin-check__results')).trim().slice(0, 500));
 } finally {
   await browser.close();
   process.kill(-server.pid);

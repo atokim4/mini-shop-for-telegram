@@ -4,8 +4,8 @@ import re
 from pathlib import Path
 
 T = {
-"Mini Shop for Telegram": ("Мини-магазин для Telegram", "Telegram uchun mini do‘kon"),
-"Turns your WooCommerce store into a Telegram Mini App shop run by your own bot: catalog, cart, checkout handoff and order status messages. Self-hosted, no third-party service.": (
+"Vitrolet Mini Shop for Telegram": ("Мини-магазин для Telegram", "Telegram uchun mini do‘kon"),
+"Turns your WooCommerce store into a Telegram Mini App shop run by your own bot: catalog, cart, checkout handoff and order status messages. Self-hosted: it talks only to Telegram.": (
  "Превращает магазин WooCommerce в Telegram Mini App на вашем собственном боте: каталог, корзина, переход к оформлению заказа и сообщения о статусе заказа. Работает на вашем сайте, без сторонних сервисов.",
  "WooCommerce do‘koningizni o‘z botingizdagi Telegram Mini App do‘koniga aylantiradi: katalog, savat, buyurtmani rasmiylashtirishga o‘tish va buyurtma holati haqida xabarlar. O‘z saytingizda ishlaydi, uchinchi tomon xizmatlarisiz."),
 "Unexpected answer from Telegram (HTTP %d).": ("Неожиданный ответ от Telegram (HTTP %d).", "Telegram kutilmagan javob qaytardi (HTTP %d)."),
@@ -57,8 +57,8 @@ T = {
 "Your order was refunded.": ("Деньги за заказ возвращены.", "Buyurtma uchun pul qaytarildi."),
 "Telegram buyer:": ("Покупатель в Telegram:", "Telegramdagi xaridor:"),
 "(id %d)": ("(id %d)", "(id %d)"),
-"Mini Shop for Telegram needs WooCommerce to be installed and active.": ("Для работы Mini Shop for Telegram нужен установленный и активный WooCommerce.", "Mini Shop for Telegram ishlashi uchun WooCommerce o‘rnatilgan va faol bo‘lishi kerak."),
-"Telegram Mini Shop": ("Магазин в Telegram", "Telegram do‘koni"),
+"Vitrolet Mini Shop for Telegram needs WooCommerce to be installed and active.": ("Для работы Vitrolet Mini Shop for Telegram нужен установленный и активный WooCommerce.", "Vitrolet Mini Shop for Telegram ishlashi uchun WooCommerce o‘rnatilgan va faol bo‘lishi kerak."),
+"Vitrolet Mini Shop": ("Магазин в Telegram", "Telegram do‘koni"),
 "Settings": ("Настройки", "Sozlamalar"),
 "Settings saved. The bot token was removed.": ("Настройки сохранены. Токен бота удалён.", "Sozlamalar saqlandi. Bot tokeni o‘chirildi."),
 "Settings saved, but that does not look like a bot token. Copy it from @BotFather again.": ("Настройки сохранены, но это не похоже на токен бота. Скопируйте его из @BotFather ещё раз.", "Sozlamalar saqlandi, lekin bu bot tokeniga o‘xshamaydi. Uni @BotFather dan qaytadan nusxalang."),
@@ -104,10 +104,10 @@ def esc(s):
     return s.replace('\\', '\\\\').replace('"', '\\"')
 
 root = Path(__file__).resolve().parents[2] / 'languages'
-pot = (root / 'mini-shop-for-telegram.pot').read_text()
+pot = (root / 'vitrolet-mini-shop-for-telegram.pot').read_text()
 ids = re.findall(r'\nmsgid "(.+?)"\n', pot)
 for idx, (locale, lang, plural) in enumerate([('ru_RU', 'ru', 'nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);'), ('uz_UZ', 'uz', 'nplurals=1; plural=0;')]):
-    out = ['msgid ""', 'msgstr ""', '"Project-Id-Version: Mini Shop for Telegram\\n"', '"MIME-Version: 1.0\\n"', '"Content-Type: text/plain; charset=UTF-8\\n"', '"Content-Transfer-Encoding: 8bit\\n"', f'"Language: {lang}\\n"', f'"Plural-Forms: {plural}\\n"', '"X-Domain: mini-shop-for-telegram\\n"', '']
+    out = ['msgid ""', 'msgstr ""', '"Project-Id-Version: Vitrolet Mini Shop for Telegram\\n"', '"MIME-Version: 1.0\\n"', '"Content-Type: text/plain; charset=UTF-8\\n"', '"Content-Transfer-Encoding: 8bit\\n"', f'"Language: {lang}\\n"', f'"Plural-Forms: {plural}\\n"', '"X-Domain: vitrolet-mini-shop-for-telegram\\n"', '']
     missing = []
     for msgid in ids:
         if msgid.startswith('http') or msgid == 'Sunnatulla E.':
@@ -116,5 +116,5 @@ for idx, (locale, lang, plural) in enumerate([('ru_RU', 'ru', 'nplurals=3; plura
             missing.append(msgid)
             continue
         out += [f'msgid "{msgid}"', f'msgstr "{esc(T[msgid][idx])}"', '']
-    (root / f'mini-shop-for-telegram-{locale}.po').write_text('\n'.join(out))
+    (root / f'vitrolet-mini-shop-for-telegram-{locale}.po').write_text('\n'.join(out))
     print(locale, 'missing:', missing)

@@ -31,7 +31,7 @@ final class Checkout {
 		} catch ( Init_Data_Exception $e ) {
 			return new \WP_Error(
 				'mstg_unauthorized',
-				__( 'Open the shop from the Telegram bot to place an order.', 'mini-shop-for-telegram' ),
+				__( 'Open the shop from the Telegram bot to place an order.', 'vitrolet-mini-shop-for-telegram' ),
 				array(
 					'status' => 401,
 					'reason' => $e->getMessage(),
@@ -62,7 +62,7 @@ final class Checkout {
 		$buyer = self::buyer( $request );
 		$items = $request->get_param( 'items' );
 		if ( ! is_array( $items ) || ! $items || count( $items ) > self::MAX_LINES ) {
-			return self::error( 'mstg_empty_cart', __( 'Your cart is empty.', 'mini-shop-for-telegram' ) );
+			return self::error( 'mstg_empty_cart', __( 'Your cart is empty.', 'vitrolet-mini-shop-for-telegram' ) );
 		}
 
 		$lines = array();
@@ -109,7 +109,7 @@ final class Checkout {
 		$product      = $product_id > 0 ? wc_get_product( $product_id ) : null;
 
 		if ( ! $product instanceof \WC_Product || ! Catalog::is_sellable( $product ) ) {
-			return self::error( 'mstg_unknown_product', __( 'A product in your cart is no longer available.', 'mini-shop-for-telegram' ) );
+			return self::error( 'mstg_unknown_product', __( 'A product in your cart is no longer available.', 'vitrolet-mini-shop-for-telegram' ) );
 		}
 
 		$attributes = array();
@@ -118,7 +118,7 @@ final class Checkout {
 			$variation = $variation_id > 0 ? wc_get_product( $variation_id ) : null;
 			if ( ! $variation instanceof \WC_Product_Variation || $variation->get_parent_id() !== $product->get_id() || 'publish' !== $variation->get_status() ) {
 				/* translators: %s: product name. */
-				return self::error( 'mstg_bad_variation', sprintf( __( 'Choose the options of “%s” again.', 'mini-shop-for-telegram' ), $product->get_name() ) );
+				return self::error( 'mstg_bad_variation', sprintf( __( 'Choose the options of “%s” again.', 'vitrolet-mini-shop-for-telegram' ), $product->get_name() ) );
 			}
 			$attributes = self::variation_attributes( $product, $variation, is_array( $item['attributes'] ?? null ) ? $item['attributes'] : array() );
 			if ( is_wp_error( $attributes ) ) {
@@ -126,16 +126,16 @@ final class Checkout {
 			}
 			$sellable = $variation;
 		} elseif ( 0 !== $variation_id ) {
-			return self::error( 'mstg_bad_variation', __( 'A product in your cart is no longer available.', 'mini-shop-for-telegram' ) );
+			return self::error( 'mstg_bad_variation', __( 'A product in your cart is no longer available.', 'vitrolet-mini-shop-for-telegram' ) );
 		}
 
 		if ( ! $sellable->is_purchasable() || ! $sellable->is_in_stock() ) {
 			/* translators: %s: product name. */
-			return self::error( 'mstg_out_of_stock', sprintf( __( '“%s” is out of stock.', 'mini-shop-for-telegram' ), $sellable->get_name() ) );
+			return self::error( 'mstg_out_of_stock', sprintf( __( '“%s” is out of stock.', 'vitrolet-mini-shop-for-telegram' ), $sellable->get_name() ) );
 		}
 		if ( $quantity < 1 || $quantity > Catalog::max_qty( $sellable ) || ! $sellable->has_enough_stock( $quantity ) ) {
 			/* translators: %s: product name. */
-			return self::error( 'mstg_bad_quantity', sprintf( __( 'That quantity of “%s” is not available.', 'mini-shop-for-telegram' ), $sellable->get_name() ) );
+			return self::error( 'mstg_bad_quantity', sprintf( __( 'That quantity of “%s” is not available.', 'vitrolet-mini-shop-for-telegram' ), $sellable->get_name() ) );
 		}
 
 		return array(
@@ -165,7 +165,7 @@ final class Checkout {
 				$value = isset( $chosen[ $key ] ) && is_string( $chosen[ $key ] ) ? $chosen[ $key ] : '';
 				if ( '' === $value || ! in_array( $value, $options[ $key ] ?? array(), true ) ) {
 					/* translators: %s: product name. */
-					return self::error( 'mstg_bad_variation', sprintf( __( 'Choose the options of “%s” again.', 'mini-shop-for-telegram' ), $product->get_name() ) );
+					return self::error( 'mstg_bad_variation', sprintf( __( 'Choose the options of “%s” again.', 'vitrolet-mini-shop-for-telegram' ), $product->get_name() ) );
 				}
 			}
 			$resolved[ $key ] = (string) $value;
